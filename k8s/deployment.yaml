@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: testgen-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: testgen-api
+  template:
+    metadata:
+      labels:
+        app: testgen-api
+    spec:
+      containers:
+        - name: api
+          image: testgen-api:latest
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: testgen-config

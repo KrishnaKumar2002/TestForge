@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: testgen-config
+data:
+  PORT: "3000"
+  HOST: "0.0.0.0"
+  LLM_PROVIDER: "ollama"
+  LLM_BASE_URL: "http://ollama:11434"
+  LLM_MODEL: "llama3.1"
